@@ -75,4 +75,4 @@ The project uses a pre-commit hook that automatically:
 
 - After editing any .swift file, run bin/trim-trailing-whitespace.pl to remove trailing whitespace.
 
-Current version: 0.11.0 (based on distribution bundle)
+Current version: 0.13.0
