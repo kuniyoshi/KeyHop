@@ -15,10 +15,6 @@ struct KeyHopApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
-    init() {
-        HotkeyManager.shared.setModelContainer(Self.sharedModelContainer)
-        HotkeyManager.shared.start()
-    }
     var body: some Scene {
         Settings {
             EmptyView()

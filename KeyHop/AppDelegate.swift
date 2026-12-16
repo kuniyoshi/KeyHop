@@ -5,6 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
     func applicationDidFinishLaunching(_ notification: Notification) {
+        HotkeyManager.shared.start()
         NSApp.setActivationPolicy(.accessory)
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem?.button {
@@ -18,6 +19,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(NSMenuItem(title: "Quit", action: #selector(quitApp), keyEquivalent: "q"))
             statusItem?.menu = menu
         }
+    }
+    func applicationWillTerminate(_ notification: Notification) {
+        HotkeyManager.shared.stop()
     }
     @objc
     private func toggleWindow() {

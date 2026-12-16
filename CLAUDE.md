@@ -35,7 +35,7 @@ git config core.hooksPath githooks
 
 ### Core Components
 
-- **HotkeyManager**: Singleton that manages global hotkey detection using Carbon CGEvent API. Creates an event tap to monitor system-wide key events and matches them against cached keybindings.
+- **HotkeyManager**: Registers enabled global shortcuts with Carbon RegisterEventHotKey.
 
 - **KeybindingsData**: SwiftData model storing application paths, modifier keys, and key assignments. Includes `isEnabled` field for toggling keybindings.
 
@@ -44,10 +44,10 @@ git config core.hooksPath githooks
 ### Data Flow
 
 1. SwiftData model container initialized in KeyHopApp
-2. HotkeyManager receives container reference and caches keybindings
-3. Global key events trigger hotkey matching against cache
+2. AppDelegate starts HotkeyManager after launch
+3. macOS delivers registered hotkey IDs to HotkeyManager
 4. Matched keybindings launch associated applications via NSWorkspace
-5. UI changes trigger NotificationCenter updates to refresh cache
+5. ModelContext.didSave triggers hotkey registration updates
 
 ### Key Files
 
@@ -60,7 +60,7 @@ git config core.hooksPath githooks
 
 ## Requirements
 
-- macOS with accessibility permissions enabled
+- macOS
 - Xcode 16.2+ for development
 - SwiftLint for code quality (configured in git hooks)
 

@@ -113,10 +113,6 @@ struct KeybindingsDataDetailView: View {
             if let context = data.modelContext {
                 try context.save()
                 print("Changes saved successfully")
-                NotificationCenter.default.post(
-                    name: Notification.Name("KeybindingsDataChanged"),
-                    object: nil
-                )
             } else {
                 print("Warning: Model context is nil")
                 errorMessage = "Failed to save: no model context available"

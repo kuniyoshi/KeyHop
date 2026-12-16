@@ -90,6 +90,12 @@ struct KeybindingsDataView: View {
             for index in offsets {
                 modelContext.delete(keybindingsData[index])
             }
+            do {
+                try modelContext.save()
+            } catch {
+                errorMessage = "Failed to delete items: \(error.localizedDescription)"
+                showErrorAlert = true
+            }
         }
     }
     private func moveItems(from source: IndexSet, to destination: Int) {

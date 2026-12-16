@@ -6,7 +6,8 @@ Application launcher for macOS
 
 # Usage
 
-1. 「プライバシーとセキュリティ」の「アクセシビリティ」に KeyHop を追加します
+アクセシビリティ権限の設定は不要です。
+
 1. Open this App
 1. Add a keybinginds to launch a specific app
 1. Type the bindings, then specified app will be launched.
